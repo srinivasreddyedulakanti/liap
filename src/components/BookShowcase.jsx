@@ -1,0 +1,116 @@
+import React from 'react'
+import { motion } from 'framer-motion'
+import { ArrowUpRight, BookOpen, CheckCircle2, Shield, Sparkles } from 'lucide-react'
+
+export default function BookShowcase() {
+  return (
+    <section id="showcase" className="py-20 bg-gradient-to-br from-navy-950 via-navy-900 to-navy-950 rounded-3xl border border-gold/30 text-white shadow-2xl relative overflow-hidden">
+      {/* Ambient background glow */}
+      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-gold/15 rounded-full blur-3xl pointer-events-none" />
+
+      <div className="max-w-6xl mx-auto px-6 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Book 3D Mockup Image Column */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="lg:col-span-6 flex flex-col items-center justify-center"
+          >
+            <div className="relative group max-w-sm w-full mx-auto">
+              {/* Golden sunrise halo behind the book */}
+              <div className="absolute inset-0 bg-gradient-to-tr from-amber-500/30 via-gold/40 to-yellow-200/20 rounded-full blur-2xl transform scale-90 group-hover:scale-105 transition-transform duration-500" />
+              
+              {/* Photorealistic 3D Book Cover Mockup */}
+              <a
+                href="https://www.amazon.in/dp/B0HRKKLXN2"
+                target="_blank"
+                rel="noreferrer"
+                className="block cursor-pointer"
+                title="View on Amazon"
+              >
+                <img
+                  src="/book-3d.png"
+                  alt="The Life Operating System 3D Book Mockup by Dr. Srinivas Reddy Edulakanti"
+                  className="relative z-10 w-full h-auto drop-shadow-[0_25px_35px_rgba(0,0,0,0.6)] transform group-hover:-translate-y-2 group-hover:scale-[1.02] transition-all duration-500 animate-float"
+                />
+              </a>
+
+              {/* Verified Badge */}
+              <div className="absolute -bottom-3 right-4 z-20 bg-navy-950 text-white px-4 py-2 rounded-xl border border-gold/40 shadow-xl flex items-center gap-2">
+                <Sparkles size={16} className="text-gold" />
+                <span className="text-xs font-mono font-bold text-gold-light">Official 3D Edition</span>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Book Details Column */}
+          <motion.div
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="lg:col-span-6"
+          >
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold-light text-xs font-mono uppercase tracking-wider mb-3">
+              Book Specification
+            </div>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-white mb-2 leading-tight">
+              The Life Operating System™
+            </h2>
+            <p className="font-serif italic text-gold-light text-base sm:text-lg mb-6 font-light">
+              Manage What Truly Matters — with Clarity, Structure, and Intent
+            </p>
+
+            <div className="space-y-3 mb-8 text-xs">
+              {[
+                { label: 'Author', value: 'Dr. Srinivas Reddy Edulakanti' },
+                { label: 'Publisher', value: 'Notion Press (India · Singapore · Malaysia)' },
+                { label: 'Format', value: '166 Pages · Creme Paper · 6" x 9"' },
+                { label: 'Paperback Edition', value: 'ISBN 979-8-90451-395-5 · ₹299' },
+                { label: 'Hardcase Edition', value: 'ISBN 979-8-90856-715-2 · ₹499' },
+                { label: 'Amazon ASIN', value: 'B0HRKKLXN2 (Prime Delivery Available)' },
+              ].map(({ label, value }) => (
+                <div key={label} className="flex items-baseline justify-between border-b border-white/10 pb-2">
+                  <span className="font-mono text-gray-400 uppercase tracking-wider">{label}</span>
+                  <span className="font-sans text-white font-medium text-right">{value}</span>
+                </div>
+              ))}
+            </div>
+
+            <blockquote className="border-l-2 border-gold pl-4 mb-8 bg-navy-900/60 p-4 rounded-r-2xl">
+              <p className="font-serif text-sm italic text-gray-200 leading-relaxed">
+                “You do not get to choose whether life behaves like a project. You only get to choose how consciously you lead it.”
+              </p>
+              <cite className="font-mono text-xs text-gold not-italic mt-1.5 block">— Chapter 1, Page 12</cite>
+            </blockquote>
+
+            <div className="flex flex-wrap items-center gap-4">
+              <a
+                href="https://www.amazon.in/dp/B0HRKKLXN2"
+                target="_blank"
+                rel="noreferrer"
+                className="px-8 py-3.5 rounded-full font-bold text-sm bg-gradient-to-r from-amber-500 via-gold to-yellow-400 text-navy-950 shadow-lg shadow-gold/25 hover:shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
+              >
+                <span>Buy on Amazon</span>
+                <span className="text-xs bg-navy-950 text-gold px-2 py-0.5 rounded font-mono font-bold">₹299</span>
+                <ArrowUpRight size={16} />
+              </a>
+
+              <a
+                href="https://www.amazon.in/dp/B0HRKKLXN2"
+                target="_blank"
+                rel="noreferrer"
+                className="px-6 py-3.5 rounded-full font-medium text-xs text-amber-200 hover:text-white border border-gold/30 hover:border-gold/60 transition-colors flex items-center gap-1.5"
+              >
+                <span>Hardcase & Paperback Available</span>
+                <ArrowUpRight size={14} />
+              </a>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  )
+}
