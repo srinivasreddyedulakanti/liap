@@ -91,27 +91,30 @@ export default function HomePage() {
     }
   ]
 
-  const executiveTestimonials = [
+  const readerReviews = [
     {
+      headline: 'Very much Useful for any working professional',
       quote:
-        '“In enterprise leadership, we obsess over roadmaps, governance, and architecture. Dr. Srinivas translates that rigor into a deeply humane personal framework. The Minimum Viable Action™ concept transformed how I lead my teams without running myself to the ground.”',
-      author: 'Rajesh K.',
-      title: 'VP of Technology & Enterprise Architecture',
-      org: 'Global Technology Services'
+        '“Excellent book... Very much Useful for any working professional”',
+      author: 'Manoj',
+      meta: 'Verified Purchase · Paperback',
+      date: 'Reviewed in India · 4 December 2026'
     },
     {
+      headline: 'A Blueprint for Designing the Life You Want to Lead',
       quote:
-        '“Chapter 4 on Vani’s journey felt like an exact reflection of my everyday reality. Juggling corporate strategy while raising two children was pushing me into quiet burnout. Learning to run life in conscious seasons rather than constant firefighting is genuinely life-changing.”',
-      author: 'Meenakshi Sundaram',
-      title: 'Senior Director of Strategy & Operations',
-      org: 'Financial Services'
+        '“A practical blueprint for designing the life you want to lead. The Life Operating System™ turns life’s lessons into a clear, structured approach, told through stories that make every concept come alive. This book brought new life to me, and I highly recommend it to everyone.”',
+      author: 'Vishwa',
+      meta: 'Amazon India · Paperback',
+      date: 'Reviewed in India · 14 November 2026'
     },
     {
+      headline: 'A worthwhile read for anyone seeking a more meaningful, balanced, and fulfilling life!',
       quote:
-        '“Dr. Srinivas combines the uncompromising discipline of Indian Air Force operations with the warmth of someone who has lived real hardship. This is not motivational fluff; it is a tactical, battle-tested operating manual for living with intent.”',
-      author: 'Col. Arvind N. (Retd.)',
-      title: 'Defense Systems & Aerospace Consultant',
-      org: 'Strategic Program Advisory'
+        '“The Life Operating System* is an insightful and inspiring read that encourages us to rethink how we approach life, make decisions, and pursue our goals. It presents meaningful perspectives on self-awareness, personal growth, discipline, and purposeful living. The book offers practical wisdom to bring greater clarity, balance, and direction into everyday life. A refreshing reminder that life doesn\'t just happen — we need to consciously design and operate it.”',
+      author: 'Srivani Reddy',
+      meta: 'Amazon India · Paperback',
+      date: 'Reviewed in India · 14 November 2026'
     }
   ]
 
@@ -685,47 +688,50 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          EXECUTIVE ENDORSEMENTS & PROFESSIONAL PRAISE
+          READER REVIEWS & AMAZON PRAISE
       ========================================================================= */}
       <section className="py-24 bg-cream border-b border-gold/15">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="px-3 py-1 rounded-full bg-gold/15 text-gold-dark text-xs font-mono uppercase tracking-wider font-bold mb-2 inline-block">
-              Executive Praise
+              Reader Reviews
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-navy-950">
-              What Senior Leaders Are Saying
+              What Readers Are Saying
             </h2>
             <p className="mt-4 text-navy-950/70 text-sm sm:text-base font-light">
-              Trusted by corporate executives, engineering directors, and mission-driven leaders.
+              5-star reviews from readers on Amazon India.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {executiveTestimonials.map((t, i) => (
+            {readerReviews.map((review, i) => (
               <div
                 key={i}
                 className="bg-white p-8 rounded-3xl border border-gold/25 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center gap-1 text-amber-500 mb-4">
+                  <div className="flex items-center gap-1 text-amber-500 mb-3">
                     {[...Array(5)].map((_, idx) => (
                       <Star key={idx} size={15} className="fill-amber-400 text-amber-400" />
                     ))}
                   </div>
-                  <blockquote className="font-serif italic text-navy-950/85 text-sm sm:text-base leading-relaxed mb-6">
-                    {t.quote}
+                  <h3 className="font-sans font-bold text-navy-950 text-sm sm:text-base mb-3 leading-snug">
+                    {review.headline}
+                  </h3>
+                  <blockquote className="font-serif italic text-navy-950/85 text-sm leading-relaxed mb-6">
+                    {review.quote}
                   </blockquote>
                 </div>
                 <div className="pt-4 border-t border-navy-950/10">
                   <div className="font-sans font-bold text-navy-950 text-sm">
-                    {t.author}
+                    {review.author}
                   </div>
                   <div className="text-xs text-amber-900 font-medium">
-                    {t.title}
+                    {review.meta}
                   </div>
                   <div className="text-[11px] font-mono text-navy-950/50">
-                    {t.org}
+                    {review.date}
                   </div>
                 </div>
               </div>
