@@ -153,12 +153,6 @@ export default function HomePage() {
               initial={{ opacity: 1, y: 0 }}
               className="lg:col-span-7"
             >
-              {/* Publication & Credential Badge */}
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100/90 border border-amber-300/80 text-amber-950 text-xs font-mono uppercase tracking-wider mb-6 shadow-xs">
-                <Award size={14} className="text-amber-700" />
-                <span className="font-bold">By Dr. Srinivas Reddy Edulakanti · Notion Press Publication</span>
-              </div>
-
               {/* Signature Book Typography Title */}
               <h1 className="font-sans font-black tracking-tight leading-[1.05] text-4xl sm:text-5xl lg:text-6xl xl:text-7xl mb-4">
                 <span className="font-serif italic text-amber-800 text-2xl sm:text-3xl lg:text-4xl tracking-widest uppercase mr-3">
@@ -180,7 +174,7 @@ export default function HomePage() {
               </p>
 
               {/* Core Provocation Card: Crisp Dark Navy Box for High Visual Impact */}
-              <div className="p-5 sm:p-6 rounded-2xl bg-navy-950 border border-gold/40 mb-8 max-w-2xl text-gray-200 shadow-xl">
+              <div className="p-5 sm:p-6 rounded-2xl bg-navy-950 border border-gold/40 mb-6 max-w-2xl text-gray-200 shadow-xl">
                 <p className="font-serif text-lg sm:text-xl text-white font-medium mb-2">
                   What if your life is already being managed — but not by you?
                 </p>
@@ -189,6 +183,12 @@ export default function HomePage() {
                   Yet when it comes to the most vital project of all—our own life—many of us rely on quiet endurance and accidental drift. 
                   <strong className="text-amber-300 font-semibold ml-1">Are you living by design... or by default?</strong>
                 </p>
+              </div>
+
+              {/* Publication & Credential Badge */}
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100/90 border border-amber-300/80 text-amber-950 text-xs font-mono uppercase tracking-wider mb-6 shadow-xs">
+                <Award size={14} className="text-amber-700" />
+                <span className="font-bold">By Dr. Srinivas Reddy Edulakanti · Notion Press Publication</span>
               </div>
 
               {/* Action Buttons: Scroll to Bookstores Section */}
