@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
   Award,
-  Globe,
   Mail,
   MapPin,
   CheckCircle2,
@@ -125,16 +124,6 @@ export default function AuthorPage() {
               >
                 <Mail size={15} className="text-gold" />
                 <span>srinivasreddy.edulakanti@gmail.com</span>
-              </a>
-              <a
-                href="https://www.liap.org"
-                target="_blank"
-                rel="noreferrer"
-                className="px-5 py-3 rounded-full text-xs font-semibold bg-white border border-gold/30 text-navy-950 hover:bg-gold/10 transition-all flex items-center gap-2"
-              >
-                <Globe size={15} className="text-gold-dark" />
-                <span>www.liap.org</span>
-                <ArrowUpRight size={13} />
               </a>
               <div className="flex items-center gap-1.5 text-xs text-navy-950/60 font-mono px-3 py-2">
                 <MapPin size={15} className="text-gold-dark" />

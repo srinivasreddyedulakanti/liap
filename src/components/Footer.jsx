@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { RiMailLine, RiGlobalLine, RiBookOpenLine, RiMapPinLine } from 'react-icons/ri'
+import { RiMailLine, RiMapPinLine } from 'react-icons/ri'
 import Logo from './Logo'
 
 const footerLinks = {
@@ -59,15 +59,6 @@ export default function Footer() {
               >
                 <RiMailLine size={15} className="text-gold" />
                 <span>srinivasreddy.edulakanti@gmail.com</span>
-              </a>
-              <a
-                href="https://www.liap.org"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 hover:text-gold transition-colors"
-              >
-                <RiGlobalLine size={15} className="text-gold" />
-                <span>www.liap.org</span>
               </a>
               <div className="flex items-center gap-2 text-gray-400">
                 <RiMapPinLine size={15} className="text-gold/70" />
