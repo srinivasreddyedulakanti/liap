@@ -11,7 +11,7 @@ import AuthorPage from './pages/AuthorPage'
 
 // Helper component that scrolls to hash target or top on route transition
 function ScrollToTop() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key } = useLocation()
 
   useEffect(() => {
     if (hash) {
@@ -21,11 +21,11 @@ function ScrollToTop() {
         if (el) {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' })
         }
-      }, 50)
+      }, 60)
       return () => clearTimeout(timer)
     }
     window.scrollTo(0, 0)
-  }, [pathname, hash])
+  }, [pathname, hash, key])
 
   return null
 }

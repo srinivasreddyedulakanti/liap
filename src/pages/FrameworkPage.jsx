@@ -156,7 +156,7 @@ export default function FrameworkPage() {
       {/* 3 CORE PILLARS OVERVIEW */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-8 rounded-3xl bg-white border border-gold/25 shadow-sm">
+          <div id="los" className="scroll-mt-24 p-8 rounded-3xl bg-white border border-gold/25 shadow-sm">
             <div className="w-12 h-12 rounded-2xl bg-navy-950 text-gold flex items-center justify-center mb-6">
               <Layers size={24} />
             </div>
@@ -172,7 +172,7 @@ export default function FrameworkPage() {
             </p>
           </div>
 
-          <div className="p-8 rounded-3xl bg-white border border-gold/25 shadow-sm">
+          <div id="lpc" className="scroll-mt-24 p-8 rounded-3xl bg-white border border-gold/25 shadow-sm">
             <div className="w-12 h-12 rounded-2xl bg-navy-950 text-gold flex items-center justify-center mb-6">
               <Repeat size={24} />
             </div>
@@ -188,8 +188,8 @@ export default function FrameworkPage() {
             </p>
           </div>
 
-          <div className="p-8 rounded-3xl bg-white border border-gold/25 shadow-sm">
-            <div className="w-12 h-12 rounded-2xl bg-navy-950 text-gold flex items-center justify-center mb-6">
+          <div id="lwow" className="scroll-mt-24 p-8 rounded-3xl bg-white border border-gold/25 shadow-sm">
+            <div id="mva" className="scroll-mt-24 w-12 h-12 rounded-2xl bg-navy-950 text-gold flex items-center justify-center mb-6">
               <Compass size={24} />
             </div>
             <span className="font-mono text-xs text-gold-dark font-bold uppercase tracking-wider">
@@ -261,7 +261,7 @@ export default function FrameworkPage() {
       </section>
 
       {/* FIGURE 4: YOUR LIFE PROJECTS PORTFOLIO™ */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+      <section id="portfolio" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
         <div className="max-w-2xl mb-10">
           <p className="section-label mb-2">Figure 4 · Portfolio Architecture (Page 93)</p>
           <h2 className="font-serif text-3xl sm:text-4xl font-medium text-navy-950">
@@ -358,7 +358,7 @@ export default function FrameworkPage() {
       </section>
 
       {/* THE REFLECTION LOOP™ */}
-      <section className="py-20 bg-cream">
+      <section id="reflection" className="scroll-mt-24 py-20 bg-cream">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="p-8 sm:p-12 rounded-3xl bg-white border-2 border-gold/30 shadow-lg text-center">
             <p className="section-label mb-2">The Reflection Loop™ (Chapter 15)</p>

@@ -43,15 +43,12 @@ export default function BookShowcase() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Book 3D Mockup Image Column */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+            initial={{ opacity: 1, scale: 1 }}
             className="lg:col-span-6 flex flex-col items-center justify-center"
           >
             <div className="relative group max-w-sm w-full mx-auto">
               {/* Golden sunrise halo behind the book */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-amber-500/30 via-gold/40 to-yellow-200/20 rounded-full blur-2xl transform scale-90 group-hover:scale-105 transition-transform duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-tr from-amber-500/30 via-gold/40 to-yellow-200/20 rounded-full blur-2xl transform scale-90 group-hover:scale-105 transition-transform duration-500 pointer-events-none" />
 
               {/* Photorealistic 3D Book Cover Mockup */}
               <img
@@ -70,10 +67,7 @@ export default function BookShowcase() {
 
           {/* Book Details Column */}
           <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+            initial={{ opacity: 1, x: 0 }}
             className="lg:col-span-6"
           >
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold-light text-xs font-mono uppercase tracking-wider mb-3">
