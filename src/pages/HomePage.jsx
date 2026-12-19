@@ -14,8 +14,6 @@ import {
   BatteryCharging,
   Shuffle,
   ShieldCheck,
-  ArrowUpRight,
-  UserCheck,
   ShoppingBag,
   Star,
   Quote,
@@ -193,19 +191,17 @@ export default function HomePage() {
                 </p>
               </div>
 
-              {/* Action Buttons: Direct Amazon Purchase Link */}
+              {/* Action Buttons: Scroll to Bookstores Section */}
               <div className="flex flex-wrap items-center gap-4">
-                <a
-                  href="https://www.amazon.in/dp/B0HRKKLXN2"
-                  target="_blank"
-                  rel="noreferrer"
+                <Link
+                  to="/#order"
                   className="px-8 py-4 rounded-full font-bold text-sm bg-gradient-to-r from-amber-500 via-gold to-yellow-400 text-navy-950 shadow-xl shadow-gold/25 hover:shadow-2xl hover:scale-105 active:scale-95 transition-all flex items-center gap-2.5"
                 >
                   <ShoppingBag size={18} />
-                  <span>Order on Amazon</span>
+                  <span>Order the Book</span>
                   <span className="text-xs bg-navy-950 text-gold-light px-2 py-0.5 rounded font-mono font-bold">₹299</span>
-                  <ArrowUpRight size={17} />
-                </a>
+                  <ArrowRight size={17} />
+                </Link>
 
                 <Link
                   to="/framework"
@@ -251,41 +247,27 @@ export default function HomePage() {
                 {/* Golden ambient aura behind book */}
                 <div className="absolute inset-0 bg-gradient-to-tr from-amber-500/25 via-gold/35 to-yellow-300/20 rounded-full blur-2xl transform scale-95 group-hover:scale-110 transition-transform duration-500" />
 
-                {/* 3D Book Mockup Image with Amazon link */}
-                <a
-                  href="https://www.amazon.in/dp/B0HRKKLXN2"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="block cursor-pointer"
-                  title="Click to view and purchase on Amazon"
-                >
-                  <img
-                    src="/book-3d.png"
-                    alt="The Life Operating System 3D Book Mockup by Dr. Srinivas Reddy Edulakanti"
-                    className="relative z-10 w-full h-auto drop-shadow-[0_20px_35px_rgba(11,27,43,0.35)] transition-all duration-500 group-hover:-translate-y-2 group-hover:scale-[1.02] animate-float"
-                  />
-                </a>
+                {/* 3D Book Mockup Image */}
+                <img
+                  src="/book-3d.png"
+                  alt="The Life Operating System 3D Book Mockup by Dr. Srinivas Reddy Edulakanti"
+                  className="relative z-10 w-full h-auto drop-shadow-[0_20px_35px_rgba(11,27,43,0.35)] transition-all duration-500 group-hover:-translate-y-2 group-hover:scale-[1.02] animate-float"
+                />
 
                 {/* Feature Badge directly below 3D Book */}
-                <a
-                  href="https://www.amazon.in/dp/B0HRKKLXN2"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="absolute -bottom-4 right-4 z-20 bg-navy-950 text-white p-3.5 rounded-2xl border border-gold/40 shadow-xl backdrop-blur-md flex items-center gap-3 hover:border-gold hover:scale-105 transition-all"
-                >
+                <div className="absolute -bottom-4 right-4 z-20 bg-navy-950 text-white p-3.5 rounded-2xl border border-gold/40 shadow-xl backdrop-blur-md flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-gold/20 flex items-center justify-center text-gold">
                     <BookOpen size={20} />
                   </div>
                   <div>
-                    <div className="text-xs font-mono text-gold uppercase tracking-wider font-bold flex items-center gap-1">
-                      <span>Order on Amazon</span>
-                      <ArrowUpRight size={13} />
+                    <div className="text-xs font-mono text-gold uppercase tracking-wider font-bold">
+                      <span>India & International</span>
                     </div>
                     <div className="text-xs font-sans text-gray-200 font-medium">
                       Paperback (₹299) & Hardcase (₹499)
                     </div>
                   </div>
-                </a>
+                </div>
               </div>
             </motion.div>
           </div>
@@ -753,82 +735,7 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          MEET THE AUTHOR: DR. SRINIVAS REDDY EDULAKANTI (OFFICIAL PHOTO)
-      ========================================================================= */}
-      <section className="py-24 bg-ivory relative overflow-hidden border-b border-gold/15">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Author Photo Column */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="relative group max-w-sm w-full">
-                {/* Gold frame backdrop */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-amber-600 to-gold rounded-3xl transform rotate-2 group-hover:rotate-0 transition-transform duration-300"></div>
-                <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl border-2 border-white bg-navy-950">
-                  <img
-                    src="/author.jpg"
-                    alt="Dr. Srinivas Reddy Edulakanti - Author of The Life Operating System"
-                    className="w-full h-auto object-cover object-top aspect-[4/5] hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="absolute -bottom-4 left-6 z-20 bg-navy-950 text-white px-4 py-2 rounded-xl border border-gold/40 shadow-lg text-xs font-mono">
-                  <span className="text-gold font-bold">Indian Air Force Veteran</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Author Bio Column */}
-            <div className="lg:col-span-7">
-              <span className="px-3 py-1 rounded-full bg-gold/15 text-gold-dark text-xs font-mono uppercase tracking-wider font-bold mb-3 inline-block">
-                The Author & Transformation Strategist
-              </span>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-navy-950 mb-2">
-                Dr. Srinivas Reddy Edulakanti
-              </h2>
-              <p className="font-mono text-xs text-amber-900 uppercase tracking-wider mb-6 font-bold">
-                Creator of The Life Operating System™ & Life Is a Project™
-              </p>
-
-              <div className="space-y-4 text-navy-950/80 text-sm sm:text-base leading-relaxed font-light mb-8">
-                <p>
-                  Dr. Srinivas Reddy Edulakanti is an Indian Air Force veteran, global enterprise technology leader, and transformation strategist 
-                  with nearly three decades of experience leading complex enterprise initiatives across defense avionics, manufacturing, BFSI, 
-                  and global consulting.
-                </p>
-                <p>
-                  A PMI-certified program management practitioner, he observed a poignant truth across corporate boardrooms: while organisations 
-                  invest millions in systems to ensure predictable delivery, the leaders driving those programs often navigate their personal lives 
-                  on adrenaline and quiet exhaustion.
-                </p>
-                <p>
-                  Drawing from his roots in agrarian village life, his discipline in military operations, and decades in enterprise leadership, 
-                  he formulated <strong className="text-navy-950 font-semibold">The Life Operating System™</strong>—a practical philosophy 
-                  to help human beings reclaim clarity, structure, and intent.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-4">
-                <Link
-                  to="/author"
-                  className="px-6 py-3.5 rounded-full font-semibold text-sm bg-navy-950 text-white hover:bg-navy-900 transition-all flex items-center gap-2 shadow-sm"
-                >
-                  <UserCheck size={16} className="text-gold" />
-                  <span>Read Dr. Srinivas' Full Journey</span>
-                </Link>
-
-                <a
-                  href="mailto:srinivasreddy.edulakanti@gmail.com"
-                  className="px-5 py-3.5 rounded-full text-xs font-mono text-navy-950/80 hover:text-amber-800 transition-colors border border-navy-950/15"
-                >
-                  srinivasreddy.edulakanti@gmail.com
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          3D BOOK SPECIFICATIONS & AMAZON PURCHASE SHOWCASE
+          3D BOOK SPECIFICATIONS & ONLINE BOOKSTORES SHOWCASE
       ========================================================================= */}
       <section className="py-20 bg-cream">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -848,19 +755,17 @@ export default function HomePage() {
             “The greatest system you will ever manage is your own life.”
           </h2>
           <p className="text-gray-300 max-w-xl mx-auto text-sm sm:text-base font-light mb-8">
-            Available on Amazon India in Paperback (₹299) and Hardcase (₹499) editions with Prime Delivery.
+            Available in Paperback (₹299) and Hardcase (₹499) editions across India and International bookstores.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <a
-              href="https://www.amazon.in/dp/B0HRKKLXN2"
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              to="/#order"
               className="px-8 py-4 rounded-full font-bold text-sm bg-gradient-to-r from-amber-500 via-gold to-yellow-400 text-navy-950 shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
             >
               <ShoppingBag size={18} />
-              <span>Buy on Amazon (₹299)</span>
-              <ArrowUpRight size={16} />
-            </a>
+              <span>View Online Bookstores</span>
+              <ArrowRight size={16} />
+            </Link>
             <Link
               to="/toolkit"
               className="px-7 py-4 rounded-full font-semibold text-sm bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all"

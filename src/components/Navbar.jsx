@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, BookOpen, Sparkles, Compass, User, Layers, ArrowUpRight } from 'lucide-react'
+import { Menu, X, BookOpen, Sparkles, Compass, User, Layers, ArrowRight } from 'lucide-react'
 import Logo from './Logo'
 
 const navRoutes = [
@@ -27,11 +27,10 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Close mobile drawer on route change
+  // Close mobile drawer on route or hash change
   useEffect(() => {
     setOpen(false)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }, [location.pathname])
+  }, [location.pathname, location.hash])
 
   // Prevent scrolling when mobile drawer is open
   useEffect(() => {
@@ -74,18 +73,16 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Actions: Buy Book CTA & Mobile Menu Toggle */}
+          {/* Actions: Order Book CTA & Mobile Menu Toggle */}
           <div className="flex items-center gap-3">
-            <a
-              href="https://www.amazon.in/dp/B0HRKKLXN2"
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              to="/#order"
               className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-amber-600 via-gold to-amber-500 text-navy-950 shadow-md shadow-gold/20 hover:shadow-lg hover:shadow-gold/30 hover:scale-[1.02] active:scale-95 transition-all duration-200"
             >
-              <span>Buy on Amazon</span>
+              <span>Order the Book</span>
               <span className="text-[10px] bg-navy-950 text-gold-light px-1.5 py-0.2 rounded font-mono font-bold">₹299</span>
-              <ArrowUpRight size={14} />
-            </a>
+              <ArrowRight size={14} />
+            </Link>
 
             {/* Mobile Toggle */}
             <button
@@ -172,15 +169,14 @@ export default function Navbar() {
                   <span>Paperback ₹299</span>
                   <span>Hardcase ₹499</span>
                 </div>
-                <a
-                  href="https://www.amazon.in/dp/B0HRKKLXN2"
-                  target="_blank"
-                  rel="noreferrer"
+                <Link
+                  to="/#order"
+                  onClick={() => setOpen(false)}
                   className="w-full text-center text-sm font-semibold rounded-xl py-3 bg-gradient-to-r from-amber-600 to-gold text-navy-950 shadow-md hover:shadow-lg transition-transform active:scale-95 flex items-center justify-center gap-2"
                 >
-                  <span>Buy on Amazon</span>
-                  <ArrowUpRight size={16} />
-                </a>
+                  <span>Order the Book</span>
+                  <ArrowRight size={16} />
+                </Link>
               </div>
             </motion.div>
           </>

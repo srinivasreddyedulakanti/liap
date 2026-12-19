@@ -1,10 +1,41 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, BookOpen, CheckCircle2, Shield, Sparkles } from 'lucide-react'
+import { ArrowUpRight, Globe, MapPin, Sparkles, Truck } from 'lucide-react'
+
+const indiaBookstores = [
+  {
+    name: 'Notion Press',
+    href: 'https://notionpress.com/in/read/the-life-operating-system-tm',
+    badge: 'No Delivery Charges',
+    highlight: true,
+  },
+  {
+    name: 'Amazon India',
+    href: 'https://amzn.in/d/05Hgv4pG',
+  },
+  {
+    name: 'Flipkart',
+    href: 'https://dl.flipkart.com/s/a7Vjh2uuuN',
+  },
+]
+
+const internationalBookstores = [
+  {
+    name: 'Amazon Europe',
+    href: 'https://amzn.eu/d/0atEgD1L',
+  },
+  {
+    name: 'Amazon Global (.com)',
+    href: 'https://a.co/d/01Usk7UD',
+  },
+]
 
 export default function BookShowcase() {
   return (
-    <section id="showcase" className="py-20 bg-gradient-to-br from-navy-950 via-navy-900 to-navy-950 rounded-3xl border border-gold/30 text-white shadow-2xl relative overflow-hidden">
+    <section
+      id="order"
+      className="scroll-mt-24 py-20 bg-gradient-to-br from-navy-950 via-navy-900 to-navy-950 rounded-3xl border border-gold/30 text-white shadow-2xl relative overflow-hidden"
+    >
       {/* Ambient background glow */}
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-gold/15 rounded-full blur-3xl pointer-events-none" />
 
@@ -21,21 +52,13 @@ export default function BookShowcase() {
             <div className="relative group max-w-sm w-full mx-auto">
               {/* Golden sunrise halo behind the book */}
               <div className="absolute inset-0 bg-gradient-to-tr from-amber-500/30 via-gold/40 to-yellow-200/20 rounded-full blur-2xl transform scale-90 group-hover:scale-105 transition-transform duration-500" />
-              
+
               {/* Photorealistic 3D Book Cover Mockup */}
-              <a
-                href="https://www.amazon.in/dp/B0HRKKLXN2"
-                target="_blank"
-                rel="noreferrer"
-                className="block cursor-pointer"
-                title="View on Amazon"
-              >
-                <img
-                  src="/book-3d.png"
-                  alt="The Life Operating System 3D Book Mockup by Dr. Srinivas Reddy Edulakanti"
-                  className="relative z-10 w-full h-auto drop-shadow-[0_25px_35px_rgba(0,0,0,0.6)] transform group-hover:-translate-y-2 group-hover:scale-[1.02] transition-all duration-500 animate-float"
-                />
-              </a>
+              <img
+                src="/book-3d.png"
+                alt="The Life Operating System 3D Book Mockup by Dr. Srinivas Reddy Edulakanti"
+                className="relative z-10 w-full h-auto drop-shadow-[0_25px_35px_rgba(0,0,0,0.6)] transform group-hover:-translate-y-2 group-hover:scale-[1.02] transition-all duration-500 animate-float"
+              />
 
               {/* Verified Badge */}
               <div className="absolute -bottom-3 right-4 z-20 bg-navy-950 text-white px-4 py-2 rounded-xl border border-gold/40 shadow-xl flex items-center gap-2">
@@ -86,27 +109,51 @@ export default function BookShowcase() {
               <cite className="font-mono text-xs text-gold not-italic mt-1.5 block">— Chapter 1, Page 12</cite>
             </blockquote>
 
-            <div className="flex flex-wrap items-center gap-4">
-              <a
-                href="https://www.amazon.in/dp/B0HRKKLXN2"
-                target="_blank"
-                rel="noreferrer"
-                className="px-8 py-3.5 rounded-full font-bold text-sm bg-gradient-to-r from-amber-500 via-gold to-yellow-400 text-navy-950 shadow-lg shadow-gold/25 hover:shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
-              >
-                <span>Buy on Amazon</span>
-                <span className="text-xs bg-navy-950 text-gold px-2 py-0.5 rounded font-mono font-bold">₹299</span>
-                <ArrowUpRight size={16} />
-              </a>
-
-              <a
-                href="https://www.amazon.in/dp/B0HRKKLXN2"
-                target="_blank"
-                rel="noreferrer"
-                className="px-6 py-3.5 rounded-full font-medium text-xs text-amber-200 hover:text-white border border-gold/30 hover:border-gold/60 transition-colors flex items-center gap-1.5"
-              >
-                <span>Hardcase & Paperback Available</span>
-                <ArrowUpRight size={14} />
-              </a>
+            {/* Online Bookstores – India & International */}
+            <div className="space-y-5">
+              {[
+                {
+                  heading: 'Online Bookstores – India',
+                  icon: MapPin,
+                  stores: indiaBookstores,
+                },
+                {
+                  heading: 'Online Bookstores – International',
+                  icon: Globe,
+                  stores: internationalBookstores,
+                },
+              ].map(({ heading, icon: RegionIcon, stores }) => (
+                <div key={heading}>
+                  <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-gold-light font-semibold mb-2.5">
+                    <RegionIcon size={13} className="text-gold" />
+                    <span>{heading}</span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {stores.map((store) => (
+                      <a
+                        key={store.href}
+                        href={store.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={
+                          store.highlight
+                            ? 'px-5 py-2.5 rounded-full font-bold text-xs bg-gradient-to-r from-amber-500 via-gold to-yellow-400 text-navy-950 shadow-lg shadow-gold/25 hover:shadow-xl hover:scale-[1.03] active:scale-95 transition-all inline-flex items-center gap-2'
+                            : 'px-4 py-2.5 rounded-full font-semibold text-xs text-white bg-white/10 hover:bg-white/15 border border-gold/30 hover:border-gold/60 transition-all inline-flex items-center gap-1.5'
+                        }
+                      >
+                        <span>{store.name}</span>
+                        {store.badge && (
+                          <span className="inline-flex items-center gap-1 text-[10px] bg-navy-950 text-gold-light px-2 py-0.5 rounded-full font-mono font-bold">
+                            <Truck size={10} />
+                            {store.badge}
+                          </span>
+                        )}
+                        <ArrowUpRight size={14} />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
           </motion.div>
         </div>

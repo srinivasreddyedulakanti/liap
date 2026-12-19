@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
   Award,
@@ -230,15 +231,13 @@ export default function AuthorPage() {
             <div className="text-sm text-white font-medium">
               Notion Press · Paperback ₹299 · Hardcase ₹499 · 166 Pages
             </div>
-            <a
-              href="https://www.amazon.in/dp/B0HRKKLXN2"
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              to="/#order"
               className="mt-4 inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold bg-gradient-to-r from-amber-500 via-gold to-yellow-400 text-navy-950 hover:shadow-lg transition-all"
             >
-              <span>Buy on Amazon</span>
+              <span>Order the Book</span>
               <ArrowUpRight size={14} />
-            </a>
+            </Link>
           </div>
         </div>
       </section>

@@ -354,14 +354,12 @@ export default function ChaptersPage() {
                   <span>Apply this chapter in the 30-Day Toolkit</span>
                   <ArrowRight size={14} />
                 </Link>
-                <a
-                  href="https://www.amazon.in/dp/B0HRKKLXN2"
-                  target="_blank"
-                  rel="noreferrer"
+                <Link
+                  to="/#order"
                   className="text-xs font-mono text-amber-800 hover:text-amber-950 font-semibold"
                 >
-                  Buy book on Amazon (₹299) →
-                </a>
+                  Order the book (₹299) →
+                </Link>
               </div>
             </motion.div>
           </div>

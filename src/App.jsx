@@ -9,13 +9,23 @@ import AiSystemPage from './pages/AiSystemPage'
 import ToolkitPage from './pages/ToolkitPage'
 import AuthorPage from './pages/AuthorPage'
 
-// Helper component that scrolls window to top on route transition
+// Helper component that scrolls to hash target or top on route transition
 function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
 
   useEffect(() => {
+    if (hash) {
+      const targetId = hash.slice(1)
+      const timer = setTimeout(() => {
+        const el = document.getElementById(targetId)
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
+      }, 50)
+      return () => clearTimeout(timer)
+    }
     window.scrollTo(0, 0)
-  }, [pathname])
+  }, [pathname, hash])
 
   return null
 }
